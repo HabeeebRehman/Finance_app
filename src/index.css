@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cec6b8;
+    border-radius: 3px;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: #3a3630;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white dark:bg-surface-900 rounded-2xl shadow-card border border-surface-100 dark:border-surface-900/60;
+  }
+
+  .btn-primary {
+    @apply bg-ink dark:bg-accent text-white dark:text-ink px-4 py-2 rounded-xl font-display font-semibold text-sm
+           hover:bg-ink/90 dark:hover:bg-accent/90 transition-all duration-200 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply bg-surface-50 dark:bg-surface-900 border border-surface-200 dark:border-surface-900/80
+           text-ink dark:text-surface-200 px-4 py-2 rounded-xl font-body text-sm
+           hover:bg-surface-100 dark:hover:bg-surface-900/60 transition-all duration-200 active:scale-95;
+  }
+
+  .input-base {
+    @apply bg-surface-50 dark:bg-surface-900/60 border border-surface-200 dark:border-surface-900/80
+           rounded-xl px-3 py-2 text-sm text-ink dark:text-surface-100 font-body
+           placeholder:text-ink-subtle dark:placeholder:text-surface-300
+           focus:outline-none focus:ring-2 focus:ring-accent/40 dark:focus:ring-accent/30
+           transition-all duration-200;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-body font-medium;
+  }
+}
+
+@layer utilities {
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+  .animate-delay-600 { animation-delay: 600ms; }
+  
+  .opacity-0-init { opacity: 0; }
+}
+
+/* Number ticker animation */
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.number-animate {
+  animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
